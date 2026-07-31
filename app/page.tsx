@@ -3,7 +3,7 @@ const projects = [
     title: "Secret Puzzle Society",
     type: "Technical Art · Mobile Game",
     image: "/projects/secret-puzzle-society.jpg",
-    href: "https://www.behance.net/gallery/230274063/Secret-Puzzle-Society",
+    href: "/work/secret-puzzle-society",
     description:
       "Technical art and production work supporting a polished puzzle-game experience.",
   },
@@ -11,7 +11,7 @@ const projects = [
     title: "Time Blast",
     type: "Technical Art · Mobile Game",
     image: "/projects/time-blast.png",
-    href: "https://www.behance.net/gallery/217875601/Time-Blast",
+    href: "/work/time-blast",
     description:
       "Production-focused technical art work for a vibrant, content-rich mobile title.",
   },
@@ -19,7 +19,7 @@ const projects = [
     title: "PK XD — Performance Improvements",
     type: "Optimization · Unity",
     image: "/projects/pkxd-performance.jpg",
-    href: "https://www.behance.net/gallery/184890911/PKXD-Performance-Improvements",
+    href: "/work/pkxd-performance",
     description:
       "Profiling and art-pipeline improvements designed to preserve visual quality while improving runtime performance.",
   },
@@ -27,7 +27,7 @@ const projects = [
     title: "Decor Dream",
     type: "Technical Art · Pipeline",
     image: "/projects/decor-dream.jpg",
-    href: "https://www.behance.net/gallery/184898185/Decor-Dream",
+    href: "/work/decor-dream",
     description:
       "Technical art support, content implementation, and workflow development for a stylized game.",
   },
@@ -35,7 +35,7 @@ const projects = [
     title: "PK XD Asset Validator",
     type: "Unity Tooling · Automation",
     image: "/projects/pkxd-validator.gif",
-    href: "https://www.behance.net/gallery/184897703/PKXD-Asset-Validator",
+    href: "/work/pkxd-asset-validator",
     description:
       "A Unity validation tool that catches asset issues early and makes handoff between art and development more reliable.",
   },
@@ -43,7 +43,7 @@ const projects = [
     title: "Substance Painter Custom Shader",
     type: "Shader · Look Development",
     image: "/projects/pkxd-shader.png",
-    href: "https://www.behance.net/gallery/183373313/PKXD-Substance-3D-Painter-Custom-Shader",
+    href: "/work/substance-painter-shader",
     description:
       "A custom authoring shader that brought the game’s final look closer to the texture-painting workflow.",
   },
@@ -51,7 +51,7 @@ const projects = [
     title: "PK XD — Christmas Event",
     type: "Environment · Live Operations",
     image: "/projects/pkxd-christmas.png",
-    href: "https://www.behance.net/gallery/183320231/PKXD-Christmas-Event-2021",
+    href: "/work/pkxd-christmas-event",
     description:
       "Technical art and content production for a large seasonal live event.",
   },
@@ -76,15 +76,15 @@ export default function Home() {
       <header id="top" className="hero shell">
         <p className="eyebrow">Senior Technical Artist · São Paulo, Brazil</p>
         <h1>
-          I build the tools behind
+          Technical art for
           <br />
-          <span>better game art.</span>
+          <span>game production.</span>
         </h1>
         <div className="heroBottom">
           <p>
-            I connect art, engineering, and production—using Unity tooling,
-            automation, and AI-assisted workflows to help teams move faster
-            without losing the craft.
+            I work between art and engineering, mainly on Unity tools,
+            production pipelines, shaders, optimization, and asset
+            implementation.
           </p>
           <a className="roundLink" href="#work" aria-label="View selected work">
             ↓
@@ -96,18 +96,18 @@ export default function Home() {
         <div className="shell aiGrid">
           <div>
             <p className="eyebrow light">Current focus</p>
-            <h2>AI as a practical production tool.</h2>
+            <h2>Recent AI-assisted work</h2>
           </div>
           <div className="aiCopy">
             <p>
-              At Wildlife Studios, I use Claude Code and Cursor to create Unity
-              tools and production workflows, including an internal web-based
-              asset catalog for <em>Midas Merge</em>.
+              At Wildlife Studios, I have been using Claude Code and Cursor to
+              create Unity tools and production workflows, including an
+              internal web-based asset catalog for <em>Midas Merge</em>.
             </p>
             <p>
-              I also build reusable AI skills that guide asset implementation
-              in Unity and use Krea to explore faster, more iterative approaches
-              to asset creation.
+              I have also created reusable AI skills to support asset
+              implementation in Unity, and used Krea while exploring asset
+              creation workflows.
             </p>
           </div>
         </div>
@@ -127,14 +127,12 @@ export default function Home() {
             <a
               className={`projectCard ${index === 0 || index === 3 ? "wide" : ""}`}
               href={project.href}
-              target="_blank"
-              rel="noreferrer"
               key={project.title}
             >
               <div className="imageWrap">
                 {/* Using original portfolio covers with links back to their full Behance case studies. */}
                 <img src={project.image} alt="" />
-                <span className="view">View case study ↗</span>
+                <span className="view">Read case study →</span>
               </div>
               <div className="projectMeta">
                 <div>
@@ -152,19 +150,19 @@ export default function Home() {
         <p className="eyebrow">About</p>
         <div className="aboutGrid">
           <h2>
-            Technical art is where creative ambition meets a production-ready
-            system.
+            I’m interested in the practical side of making game art work in
+            production.
           </h2>
           <div>
             <p>
-              I’m a Senior Technical Artist at Wildlife Studios with experience
-              across mobile games, live content, optimization, shaders, asset
+              I’m a Senior Technical Artist at Wildlife Studios. My experience
+              includes mobile games, live content, optimization, shaders, asset
               pipelines, and artist-facing tools.
             </p>
             <p>
-              My best work removes friction: making complex workflows clearer,
-              catching problems earlier, and giving artists more room to focus
-              on what matters.
+              I usually work with artists, designers, and engineers to make
+              workflows clearer, catch technical problems earlier, and support
+              content implementation.
             </p>
             <div className="contactLinks">
               <a href="https://www.behance.net/caiolopes20" target="_blank" rel="noreferrer">
