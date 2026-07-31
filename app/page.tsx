@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./ThemeToggle";
+
 const projects = [
   {
     title: "Secret Puzzle Society",
@@ -70,6 +72,7 @@ export default function Home() {
           <a href="https://www.linkedin.com/in/demario/" target="_blank" rel="noreferrer">
             LinkedIn ↗
           </a>
+          <ThemeToggle />
         </div>
       </nav>
 

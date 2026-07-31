@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { ThemeToggle } from "../../ThemeToggle";
 import { getProject, projects } from "../../projects";
 
 export function generateStaticParams() {
@@ -20,7 +21,10 @@ export default async function ProjectPage({
         <a className="wordmark" href="/">
           CL<span>.</span>
         </a>
-        <a className="backLink" href="/#work">← All work</a>
+        <div className="caseNavActions">
+          <a className="backLink" href="/#work">← All work</a>
+          <ThemeToggle />
+        </div>
       </nav>
 
       <header className="caseHero shell">
