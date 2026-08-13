@@ -32,7 +32,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`,
+            __html: `try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme")==="light"?"light":"dark";const s=localStorage.getItem("portfolio-style");document.documentElement.dataset.style=["editorial","technical","studio"].includes(s)?s:"editorial"}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.style="editorial"}`,
           }}
         />
       </head>

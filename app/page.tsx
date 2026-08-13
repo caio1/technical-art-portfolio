@@ -1,4 +1,5 @@
 import { ThemeToggle } from "./ThemeToggle";
+import { StyleSwitcher } from "./StyleSwitcher";
 
 const projects = [
   {
@@ -75,6 +76,10 @@ export default function Home() {
           <ThemeToggle />
         </div>
       </nav>
+
+      <div className="styleBar shell">
+        <StyleSwitcher />
+      </div>
 
       <header id="top" className="hero shell">
         <p className="eyebrow">Senior Technical Artist · São Paulo, Brazil</p>
