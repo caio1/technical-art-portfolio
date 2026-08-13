@@ -28,11 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-template="feed">
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme")==="light"?"light":"dark";const t=localStorage.getItem("portfolio-template");document.documentElement.dataset.template=["index","feed","console"].includes(t)?t:"index"}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.template="index"}`,
+            __html: `try{document.documentElement.dataset.theme=localStorage.getItem("portfolio-theme")==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}`,
           }}
         />
       </head>

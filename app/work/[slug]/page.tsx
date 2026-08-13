@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { ThemeToggle } from "../../ThemeToggle";
-import { StyleSwitcher } from "../../StyleSwitcher";
 import { getProject, projects } from "../../projects";
 
 export function generateStaticParams() {
@@ -27,10 +26,6 @@ export default async function ProjectPage({
           <ThemeToggle />
         </div>
       </nav>
-
-      <div className="styleBar shell">
-        <StyleSwitcher />
-      </div>
 
       <header className="caseHero shell">
         <p className="eyebrow">{project.type}</p>
