@@ -5,6 +5,7 @@ export type ProjectSection = {
   images?: { src: string; alt: string }[];
   video?: string;
   caption?: string;
+  placeholder?: string;
 };
 
 export type Project = {
@@ -18,6 +19,64 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "wildlife-ai-tools",
+    title: "Midas Merge & Paradise Paws",
+    type: "AI-assisted workflows · Unity tooling · Technical Art",
+    cover: "/case-studies/wildlife/garden-midas-merge.png",
+    duration: "Wildlife Studios · 2025—Now",
+    intro:
+      "Technical art work across two live mobile games, focused on practical AI-assisted workflows, artist-facing Unity tools, rendering, optimization, and asset implementation.",
+    sections: [
+      {
+        heading: "AI-assisted production workflows",
+        paragraphs: [
+          "I use Claude Code and Cursor to build Unity tools and production workflows, with AI helping me explore, implement, and document solutions while the reliable parts of the pipeline remain deterministic and reviewable.",
+          "I have also created reusable AI skills that guide asset implementation in Unity, turning project conventions and recurring checks into workflows that are easier to repeat. Alongside this, I use Krea to explore visual directions and possible approaches to asset creation.",
+        ],
+        placeholder: "Add a workflow capture showing an AI-assisted Unity task or one of the reusable asset-implementation skills.",
+      },
+      {
+        heading: "Web-based item catalog",
+        paragraphs: [
+          "I built an internal browser-based catalog that makes the games' item libraries easier for art, design, and production to explore without opening Unity. It combines Unity export and batch capture tooling with a small data pipeline and a searchable web interface.",
+          "The catalog supports visual browsing, filters, item relationships, and the implementation information teams need during production. It was designed as a reusable system that can support more than one game.",
+        ],
+        images: [
+          { src: "/case-studies/wildlife/catalog-overview.png", alt: "Item Catalog overview with search and filters" },
+        ],
+      },
+      {
+        heading: "Unity tools for artists",
+        paragraphs: [
+          "I create editor tools for repetitive implementation and scene-assembly work, including garden setup, terrain borders, cloud decoration, creature animation testing, item setup, and batch captures. The goal is to let artists complete routine production work with less manual setup and fewer opportunities for error.",
+        ],
+        images: [
+          { src: "/case-studies/wildlife/cloud-tool.png", alt: "Cloud decoration and garden staging work in Unity" },
+        ],
+        placeholder: "Add a short capture of the Hexagon Border Tool or Creature Animation Tester in use.",
+      },
+      {
+        heading: "Mobile rendering and performance",
+        paragraphs: [
+          "My rendering work includes terrain, water, animated sprites, quality tiers, and performance passes for content-heavy mobile environments. On one Paradise Paws garden, shader, atlas, and render-order changes reduced draw calls from roughly 1,000 to 700.",
+          "I also work on texture memory, batching, compression, and scalable visual settings so the same content can run across a wider range of devices.",
+        ],
+        placeholder: "Add a released-content before-and-after capture with the Unity statistics panel visible.",
+      },
+      {
+        heading: "Garden and asset implementation",
+        paragraphs: [
+          "I support seasonal and event content across both games through environment assembly, item and creature implementation, UI, VFX, addressables, terrain work, and the layering needed to keep a 2.5D board readable.",
+          "These images show implementation work rather than sole authorship of every asset: the environments are collaborative productions made with artists, designers, and engineers.",
+        ],
+        images: [
+          { src: "/case-studies/wildlife/garden-midas-merge.png", alt: "Implemented garden environment in Midas Merge" },
+          { src: "/case-studies/wildlife/garden-paradise-paws.png", alt: "Garden implementation in Paradise Paws" },
+        ],
+      },
+    ],
+  },
   {
     slug: "secret-puzzle-society",
     title: "Secret Puzzle Society",

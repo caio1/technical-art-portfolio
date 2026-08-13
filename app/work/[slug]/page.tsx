@@ -62,6 +62,12 @@ export default async function ProjectPage({
                   ))}
                 </div>
               )}
+              {section.placeholder && (
+                <aside className="mediaPlaceholder" role="note">
+                  <span>Screenshot to add</span>
+                  <p>{section.placeholder}</p>
+                </aside>
+              )}
               {section.video && (
                 <figure className="caseVideo">
                   <iframe src={section.video} title={section.caption || section.heading || "Project video"} allowFullScreen />

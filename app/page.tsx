@@ -2,6 +2,14 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const projects = [
   {
+    title: "Midas Merge & Paradise Paws",
+    type: "AI-assisted workflows · Unity tooling",
+    image: "/case-studies/wildlife/garden-midas-merge.png",
+    href: "/work/wildlife-ai-tools",
+    description:
+      "AI-assisted production workflows, internal tools, mobile rendering, and asset implementation for two live games.",
+  },
+  {
     title: "Secret Puzzle Society",
     type: "Technical Art · Mobile Game",
     image: "/projects/secret-puzzle-society.jpg",
@@ -133,7 +141,6 @@ export default function Home() {
               key={project.title}
             >
               <div className="imageWrap">
-                {/* Using original portfolio covers with links back to their full Behance case studies. */}
                 <img src={project.image} alt="" />
                 <span className="view">Read case study →</span>
               </div>
