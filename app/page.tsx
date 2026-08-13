@@ -62,7 +62,7 @@ const projects = [
 
 export default function Home() {
   return (
-    <main>
+    <main className="home">
       <nav className="nav shell" aria-label="Primary navigation">
         <a className="wordmark" href="#top" aria-label="Caio Lopes home">
           CL<span>.</span>

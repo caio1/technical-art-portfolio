@@ -2,27 +2,28 @@
 
 :root {
   color-scheme: dark;
-  --ink: #f0eee8;
-  --paper: #11110f;
-  --acid: #d7ff43;
-  --accent: #d7ff43;
-  --muted: #aaa79f;
-  --line: #373631;
-  --panel: #1a1a17;
-  --copy: #c8c5bd;
-  --media: #282824;
+  --ink: #e7f3f7;
+  --paper: #081116;
+  --acid: #51d9f2;
+  --accent: #51d9f2;
+  --muted: #8299a3;
+  --line: #20333c;
+  --panel: #0c1a21;
+  --copy: #afc3ca;
+  --media: #13252d;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --ink: #171717;
-  --paper: #f2f0ea;
-  --accent: #788f16;
-  --muted: #6d6b65;
-  --line: #cbc8c0;
-  --panel: #171717;
-  --copy: #4b4944;
-  --media: #ddd;
+  --ink: #10252c;
+  --paper: #eef5f6;
+  --acid: #68dcef;
+  --accent: #087c93;
+  --muted: #5c737c;
+  --line: #bfd0d5;
+  --panel: #10252c;
+  --copy: #3b5963;
+  --media: #d6e3e6;
 }
 
 /* Direction 2: technical interface */
@@ -306,4 +307,100 @@ footer { background: var(--acid); color: #171717; padding: 28px 0; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+}
+
+/* Shared Interface direction */
+body {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  background-image: linear-gradient(color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-attachment: fixed;
+}
+main { background: color-mix(in srgb, var(--paper) 95%, transparent); }
+.eyebrow, .projectMeta p, .caseNumber, footer { font-family: var(--font-geist-mono), monospace; }
+.nav { border: 1px solid var(--line); border-top: 0; padding: 0 18px; }
+.stylePicker, .themeToggle, .roundLink { border-radius: 2px; }
+.hero h1 { font-size: clamp(42px, 5.2vw, 72px); line-height: 1; letter-spacing: -.045em; }
+.caseHero h1 { font-size: clamp(40px, 5.5vw, 76px); line-height: 1; letter-spacing: -.045em; }
+.aiBand h2, .sectionHead h2, .about h2 { font-size: clamp(32px, 4vw, 52px); letter-spacing: -.04em; }
+.imageWrap { border: 1px solid var(--line); }
+.projectMeta { border-top-color: var(--accent); }
+
+/* Template 1: compact project index */
+:root[data-template="index"] .home .hero { min-height: 490px; padding: 72px 0 56px; }
+:root[data-template="index"] .home .heroBottom p { margin-top: 45px; font-size: 18px; }
+:root[data-template="index"] .home .aiBand { padding: 64px 0; }
+:root[data-template="index"] .home .work { padding: 82px 0; }
+:root[data-template="index"] .home .sectionHead { margin-bottom: 42px; }
+:root[data-template="index"] .home .projectGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 18px; }
+:root[data-template="index"] .home .projectCard.wide { grid-column: auto; }
+:root[data-template="index"] .home .wide .imageWrap,
+:root[data-template="index"] .home .imageWrap { aspect-ratio: 4 / 3; }
+:root[data-template="index"] .home .projectMeta { grid-template-columns: 1fr; gap: 12px; }
+:root[data-template="index"] .home .projectDescription { justify-self: start; }
+:root[data-template="index"] .caseSection { grid-template-columns: 70px 1fr; padding: 58px 0 80px; }
+
+/* Template 2: horizontal case-study feed */
+:root[data-template="feed"] .home .hero { min-height: 440px; padding: 64px 0 48px; display: grid; grid-template-columns: 1fr 1fr; align-content: center; gap: 28px 70px; }
+:root[data-template="feed"] .home .hero .eyebrow { grid-column: 1 / -1; margin: 0; }
+:root[data-template="feed"] .home .heroBottom { display: block; align-self: end; }
+:root[data-template="feed"] .home .heroBottom p { margin: 0; font-size: 18px; }
+:root[data-template="feed"] .home .roundLink { display: none; }
+:root[data-template="feed"] .home .aiBand { padding: 58px 0; }
+:root[data-template="feed"] .home .work { padding: 72px 0 95px; }
+:root[data-template="feed"] .home .projectGrid { display: block; }
+:root[data-template="feed"] .home .projectCard { display: grid; grid-template-columns: minmax(300px, .9fr) 1.1fr; gap: 34px; padding: 22px 0; border-top: 1px solid var(--line); }
+:root[data-template="feed"] .home .projectCard:last-child { border-bottom: 1px solid var(--line); }
+:root[data-template="feed"] .home .imageWrap,
+:root[data-template="feed"] .home .wide .imageWrap { aspect-ratio: 16 / 9; }
+:root[data-template="feed"] .home .projectMeta { margin: 0; border: 0; padding: 12px 0; grid-template-columns: 1fr; align-content: space-between; }
+:root[data-template="feed"] .home .projectMeta h3 { font-size: clamp(24px, 3vw, 38px); }
+:root[data-template="feed"] .home .projectDescription { justify-self: start; font-size: 15px; max-width: 520px; }
+:root[data-template="feed"] .caseHero { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 70px; padding: 70px 0 55px; }
+:root[data-template="feed"] .caseHero .eyebrow { grid-column: 1 / -1; margin: 0; }
+:root[data-template="feed"] .caseIntro { margin: 0; display: block; }
+:root[data-template="feed"] .caseIntro span { display: block; margin-top: 20px; }
+
+/* Template 3: fixed-sidebar technical console */
+@media (min-width: 981px) {
+  :root[data-template="console"] .home { padding-left: 286px; }
+  :root[data-template="console"] .home .nav { position: fixed; z-index: 10; left: 0; top: 0; bottom: 0; width: 286px; height: auto; padding: 32px; background: var(--panel); align-items: flex-start; border: 0; border-right: 1px solid var(--line); }
+  :root[data-template="console"] .home .navlinks { flex-direction: column; align-items: flex-start; gap: 20px; padding-top: 70px; }
+  :root[data-template="console"] .home .styleBar { position: fixed; z-index: 11; left: 28px; bottom: 30px; width: 230px; padding: 0; }
+  :root[data-template="console"] .home .stylePicker { width: 100%; flex-wrap: wrap; }
+  :root[data-template="console"] .home .stylePickerLabel { width: 100%; padding: 8px 7px 4px; }
+  :root[data-template="console"] .home .stylePicker button { flex: 1; padding: 8px 5px; }
+  :root[data-template="console"] .home .shell { width: min(1060px, calc(100% - 64px)); }
+  :root[data-template="console"] .home .hero { min-height: 520px; padding: 86px 0 64px; }
+  :root[data-template="console"] .home .hero h1 { max-width: 690px; }
+  :root[data-template="console"] .home .aiBand { border-top: 1px solid var(--accent); border-bottom: 1px solid var(--line); padding: 60px 0; }
+  :root[data-template="console"] .home .work { padding: 70px 0; }
+  :root[data-template="console"] .home .projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  :root[data-template="console"] .home .projectCard,
+  :root[data-template="console"] .home .projectCard.wide { grid-column: auto; background: var(--paper); padding: 14px; }
+  :root[data-template="console"] .home .imageWrap,
+  :root[data-template="console"] .home .wide .imageWrap { aspect-ratio: 4 / 3; }
+  :root[data-template="console"] .home .projectMeta { grid-template-columns: 1fr; min-height: 150px; }
+  :root[data-template="console"] .home .projectDescription { justify-self: start; }
+  :root[data-template="console"] .home footer { margin-left: calc((100vw - 286px - min(1060px, 100vw - 350px)) / -2); }
+  :root[data-template="console"] .caseStudy .caseBody { display: grid; grid-template-columns: 220px 1fr; gap: 56px; }
+  :root[data-template="console"] .caseStudy .caseBody::before { content: "CASE STUDY / CONTENT"; color: var(--muted); font: 11px var(--font-geist-mono), monospace; letter-spacing: .12em; position: sticky; top: 30px; height: min-content; }
+  :root[data-template="console"] .caseStudy .caseSection { grid-column: 2; }
+}
+
+@media (max-width: 980px) {
+  :root[data-template="index"] .home .projectGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-template="feed"] .home .projectCard { grid-template-columns: minmax(240px, .8fr) 1.2fr; }
+}
+
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(38px, 11vw, 54px); }
+  .caseHero h1 { font-size: clamp(36px, 11vw, 52px); }
+  :root[data-template="index"] .home .projectGrid { grid-template-columns: 1fr; }
+  :root[data-template="feed"] .home .hero,
+  :root[data-template="feed"] .caseHero { display: block; }
+  :root[data-template="feed"] .home .hero h1 { margin: 28px 0 40px; }
+  :root[data-template="feed"] .home .projectCard { grid-template-columns: 1fr; gap: 12px; }
+  :root[data-template="feed"] .caseIntro { margin-top: 35px; }
 }
