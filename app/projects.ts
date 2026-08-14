@@ -44,6 +44,7 @@ export const projects: Project[] = [
         ],
         images: [
           { src: "/case-studies/wildlife/catalog-overview.png", alt: "Item Catalog overview with search and filters" },
+          { src: "/case-studies/wildlife/catalog-detail-redacted.png", alt: "Redacted Item Catalog detail view showing production metadata and item relationships" },
         ],
       },
       {
