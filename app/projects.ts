@@ -26,21 +26,38 @@ export const projects: Project[] = [
     cover: "/case-studies/wildlife/garden-midas-merge.png",
     duration: "Wildlife Studios · 2025—Now",
     intro:
-      "Technical art work across two live mobile games, focused on practical AI-assisted workflows, artist-facing Unity tools, rendering, optimization, and asset implementation.",
+      "Midas Merge is a live mobile merge game set in a fantasy garden. Players combine items and eggs, collect creatures, and gradually restore and expand the Gardens of Gold. I work across Midas Merge and its sister title Paradise Paws as a Technical Artist, connecting art production, Unity implementation, rendering, and tools.",
     sections: [
       {
-        heading: "AI-assisted production workflows",
+        heading: "The game and my role",
         paragraphs: [
-          "I use Claude Code and Cursor to build Unity tools and production workflows, with AI helping me explore, implement, and document solutions while the reliable parts of the pipeline remain deterministic and reviewable.",
-          "I have also created reusable AI skills that guide asset implementation in Unity, turning project conventions and recurring checks into workflows that are easier to repeat. Alongside this, I use Krea to explore visual directions and possible approaches to asset creation.",
+          "The board is a layered 2.5D environment filled with mergeable objects, animated creatures, water, terrain, VFX, and live content. A single garden can contain dozens of item chains and many visual systems, all of which must remain readable and performant on mobile devices.",
+          "My work focuses on the production systems behind that experience: improving how assets move from source art into Unity, building tools for artists, implementing gardens and items, and reducing rendering cost without flattening the visual result.",
         ],
-        placeholder: "Add a workflow capture showing an AI-assisted Unity task or one of the reusable asset-implementation skills.",
+        placeholder: "Add a short, looping gameplay GIF showing merging, creatures moving around the board, and a wider view of the garden.",
       },
       {
-        heading: "Web-based item catalog",
+        heading: "Case study — AI-assisted pipeline improvements",
         paragraphs: [
-          "I built an internal browser-based catalog that makes the games' item libraries easier for art, design, and production to explore without opening Unity. It combines Unity export and batch capture tooling with a small data pipeline and a searchable web interface.",
-          "The catalog supports visual browsing, filters, item relationships, and the implementation information teams need during production. It was designed as a reusable system that can support more than one game.",
+          "I use Claude Code and Cursor to help build and maintain Unity tools, investigate project code, and turn documented production rules into repeatable workflows. I also created reusable AI skills that guide asset implementation, so the assistant works from the same conventions and checks used by the team rather than improvising each task.",
+          "One focus has been the item pipeline. I mapped the path from source artwork to a working merge item, identified repeated setup and validation steps, and automated the parts that did not require artistic judgment. This reduced implementation time for a typical item from roughly 60 minutes to around 10 minutes, while keeping the final review with the artist.",
+          "I also use Krea during visual exploration, mainly to test directions and support iteration before assets enter the deterministic production pipeline.",
+        ],
+        bullets: [
+          "Validate source files and required naming before Unity setup begins.",
+          "Re-export item art from source PSD smart objects at the required resolution.",
+          "Preserve asset references when replacing revised Spine exports.",
+          "Guide repeatable Unity implementation through project-specific AI skills.",
+          "Keep placement, scale, identifiers, and validation steps deterministic and reviewable.",
+        ],
+        placeholder: "Add a before-and-after workflow capture: source art and AI-assisted setup on one side, the implemented Unity item on the other.",
+      },
+      {
+        heading: "Case study — Web-based item catalog",
+        paragraphs: [
+          "The item library was difficult to inspect without opening Unity and searching through prefabs. I built an internal browser-based catalog so art, design, and production could see what already existed and find implementation information without loading the game project.",
+          "The system starts inside Unity, where an exporter and batch-capture tool render item previews and collect project data. A small build pipeline packages the exports, associates tags and art sources, and produces per-game catalog data. The web interface then provides visual search, filters, merge-chain navigation, preview downloads, and the metadata needed for implementation.",
+          "The catalog is game-agnostic: the application is shared, while each game supplies its own data and presentation. That allowed the same workflow to support both Midas Merge and Paradise Paws.",
         ],
         images: [
           { src: "/case-studies/wildlife/catalog-overview.png", alt: "Item Catalog overview with search and filters" },
@@ -48,9 +65,20 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "Unity tools for artists",
+        heading: "Case study — Unity tools and production automation",
         paragraphs: [
-          "I create editor tools for repetitive implementation and scene-assembly work, including garden setup, terrain borders, cloud decoration, creature animation testing, item setup, and batch captures. The goal is to let artists complete routine production work with less manual setup and fewer opportunities for error.",
+          "The common thread across these tools is pipeline ownership: I first map the manual workflow with the artists using it, separate creative decisions from mechanical setup, and then automate the repeatable work. The result is less time spent navigating project structure, copying configuration, or testing content through slow in-game paths.",
+        ],
+        bullets: [
+          "Garden Creator — creates the folder structure, addressables, tuning references, and configuration required for a new garden.",
+          "Merge Item Editor — prepares sprite bounds and scale, generates colliders, places grow slots, and configures water support.",
+          "Hexagon Border Tool — generates terrain-edge placement that previously required more than two hours of manual work.",
+          "Creature Animation Tester — previews every animation on a selected creature without entering play mode, with camera framing, speed controls, shortcuts, and persistent state.",
+          "Map Edges Editor — provides tile and colour controls, item filtering, live map reload, and previews of pre-placed content.",
+          "Cloud Decoration Tool — places and adjusts cloud coverage around garden sections during environment assembly.",
+          "Premium-land Capture Tool — standardizes per-garden marketing captures and replaces images in place.",
+          "Batch Screenshot Tool — renders consistent item previews used by the web catalog.",
+          "Staging Scene Creator — prepares repeatable scenes for asset review and capture.",
         ],
         images: [
           { src: "/case-studies/wildlife/cloud-tool.png", alt: "Cloud decoration and garden staging work in Unity" },
@@ -58,15 +86,24 @@ export const projects: Project[] = [
         placeholder: "Add a short capture of the Hexagon Border Tool or Creature Animation Tester in use.",
       },
       {
-        heading: "Mobile rendering and performance",
+        heading: "Case study — Graphics optimization and draw calls",
         paragraphs: [
-          "My rendering work includes terrain, water, animated sprites, quality tiers, and performance passes for content-heavy mobile environments. On one Paradise Paws garden, shader, atlas, and render-order changes reduced draw calls from roughly 1,000 to 700.",
-          "I also work on texture memory, batching, compression, and scalable visual settings so the same content can run across a wider range of devices.",
+          "A Paradise Paws garden was reaching roughly 1,000 draw calls. The problem was not a single expensive effect: it was the interaction between plant materials, sprite-atlas layout, render order, and the conditions Unity needs to batch compatible renderers.",
+          "Working with a graphics engineer, I applied an optimized plant shader, reorganized sprite atlases, and reordered renderers so more objects could share state and batch correctly. The resulting garden rendered at roughly 700 draw calls—a reduction of about 30%—and the approach was reused across both games.",
+          "I treated draw calls as one part of the mobile budget rather than an isolated score. Related passes addressed texture memory, build size, shader cost, and the amount of work retained for lower device tiers.",
+        ],
+        bullets: [
+          "Repacked atlases to support batching and removed packing options that created poor runtime tradeoffs.",
+          "Disabled unnecessary mipmaps, then retained them selectively where minification quality and GPU behavior justified the memory cost.",
+          "Compressed environment and creature textures and removed redundant atlas content.",
+          "Enabled Spine mesh optimization to avoid shipping baked preview meshes that were not needed at runtime.",
+          "Added or extended quality tiers so objects and costly shader features degrade by device capability.",
+          "Reviewed render order, material compatibility, LOD opportunities, and common VFX prefabs as part of ongoing garden passes.",
         ],
         placeholder: "Add a released-content before-and-after capture with the Unity statistics panel visible.",
       },
       {
-        heading: "Garden and asset implementation",
+        heading: "Case study — Garden and asset implementation",
         paragraphs: [
           "I support seasonal and event content across both games through environment assembly, item and creature implementation, UI, VFX, addressables, terrain work, and the layering needed to keep a 2.5D board readable.",
           "These images show implementation work rather than sole authorship of every asset: the environments are collaborative productions made with artists, designers, and engineers.",

@@ -64,7 +64,7 @@ export default async function ProjectPage({
               )}
               {section.placeholder && (
                 <aside className="mediaPlaceholder" role="note">
-                  <span>Screenshot to add</span>
+                  <span>Media to add</span>
                   <p>{section.placeholder}</p>
                 </aside>
               )}
