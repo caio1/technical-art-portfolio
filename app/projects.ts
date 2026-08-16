@@ -3,6 +3,7 @@ export type ProjectSection = {
   paragraphs?: string[];
   bullets?: string[];
   images?: { src: string; alt: string }[];
+  clips?: { src: string; poster: string; caption: string }[];
   video?: string;
   caption?: string;
   placeholder?: string;
@@ -34,7 +35,13 @@ export const projects: Project[] = [
           "The board is a layered 2.5D environment filled with mergeable objects, animated creatures, water, terrain, VFX, and live content. A single garden can contain dozens of item chains and many visual systems, all of which must remain readable and performant on mobile devices.",
           "My work focuses on the production systems behind that experience: improving how assets move from source art into Unity, building tools for artists, implementing gardens and items, and reducing rendering cost without flattening the visual result.",
         ],
-        placeholder: "Add a short, looping gameplay GIF showing merging, creatures moving around the board, and a wider view of the garden.",
+        clips: [
+          {
+            src: "/case-studies/wildlife/video/gameplay.webm",
+            poster: "/case-studies/wildlife/video/gameplay.jpg",
+            caption: "Midas Merge gameplay — merging items, interacting with creatures, and restoring the garden",
+          },
+        ],
       },
       {
         heading: "Case study — AI-assisted pipeline improvements",
@@ -50,7 +57,13 @@ export const projects: Project[] = [
           "Use project-specific AI skills to guide Unity implementation.",
           "Apply consistent placement, scale, identifiers, and validation checks.",
         ],
-        placeholder: "Add a before-and-after capture showing the source art, the setup process, and the implemented Unity item.",
+        clips: [
+          {
+            src: "/case-studies/wildlife/video/item-position-pipeline.webm",
+            poster: "/case-studies/wildlife/video/item-position-pipeline.jpg",
+            caption: "Item-position workflow using source PSD data to support Unity implementation",
+          },
+        ],
       },
       {
         heading: "Case study — Web-based item catalog",
@@ -83,7 +96,18 @@ export const projects: Project[] = [
         images: [
           { src: "/case-studies/wildlife/cloud-tool.png", alt: "Cloud decoration and garden staging work in Unity" },
         ],
-        placeholder: "Add a short capture of the Hexagon Border Tool or Creature Animation Tester in use.",
+        clips: [
+          {
+            src: "/case-studies/wildlife/video/cloud-decoration-tool.webm",
+            poster: "/case-studies/wildlife/video/cloud-decoration-tool.jpg",
+            caption: "Cloud Decoration Tool — placing cloud coverage around garden sections",
+          },
+          {
+            src: "/case-studies/wildlife/video/hexagon-border-tool.webm",
+            poster: "/case-studies/wildlife/video/hexagon-border-tool.jpg",
+            caption: "Hexagon Border Tool — generating and adjusting terrain edges in the Unity editor",
+          },
+        ],
       },
       {
         heading: "Case study — Graphics optimization and draw calls",

@@ -208,6 +208,10 @@ footer { background: var(--acid); color: #171717; padding: 28px 0; }
 .caseImages figure:only-child { grid-column: 1 / -1; }
 .caseImages img { width: 100%; height: auto; display: block; background: var(--media); }
 .caseImages figcaption, .caseVideo figcaption { padding-top: 10px; color: var(--muted); font-size: 12px; }
+.caseClips { margin-top: 55px; display: grid; gap: 24px; }
+.caseClips figure { margin: 0; }
+.caseClips video { width: 100%; height: auto; display: block; background: #050708; border: 1px solid var(--line); }
+.caseClips figcaption { padding-top: 10px; color: var(--muted); font-size: 12px; }
 .caseVideo { margin: 55px 0 0; }
 .caseVideo iframe { width: 100%; border: 0; aspect-ratio: 16/9; display: block; background: #111; }
 .mediaPlaceholder {

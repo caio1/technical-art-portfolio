@@ -62,6 +62,19 @@ export default async function ProjectPage({
                   ))}
                 </div>
               )}
+              {section.clips && (
+                <div className="caseClips">
+                  {section.clips.map((clip) => (
+                    <figure key={clip.src}>
+                      <video controls muted playsInline preload="metadata" poster={clip.poster}>
+                        <source src={clip.src} type="video/webm" />
+                        Your browser does not support embedded WebM video.
+                      </video>
+                      <figcaption>{clip.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
               {section.placeholder && (
                 <aside className="mediaPlaceholder" role="note">
                   <span>Media to add</span>
