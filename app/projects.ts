@@ -39,18 +39,18 @@ export const projects: Project[] = [
       {
         heading: "Case study — AI-assisted pipeline improvements",
         paragraphs: [
-          "I use Claude Code and Cursor to help build and maintain Unity tools, investigate project code, and turn documented production rules into repeatable workflows. I also created reusable AI skills that guide asset implementation, so the assistant works from the same conventions and checks used by the team rather than improvising each task.",
-          "One focus has been the item pipeline. I mapped the path from source artwork to a working merge item, identified repeated setup and validation steps, and automated the parts that did not require artistic judgment. This reduced implementation time for a typical item from roughly 60 minutes to around 10 minutes, while keeping the final review with the artist.",
-          "I also use Krea during visual exploration, mainly to test directions and support iteration before assets enter the deterministic production pipeline.",
+          "I use Claude Code and Cursor to build Unity tools and automate repeated implementation tasks. I also created AI skills that contain project rules and checklists, helping the assistant follow the same process used by the team.",
+          "For the item pipeline, I reviewed each step from the source artwork to a working merge item in Unity. I then automated repeated setup and validation work. This reduced the implementation time for a typical item from about 60 minutes to around 10 minutes. An artist still reviews the final result.",
+          "I use Krea for early visual exploration and testing ideas before final asset production.",
         ],
         bullets: [
-          "Validate source files and required naming before Unity setup begins.",
-          "Re-export item art from source PSD smart objects at the required resolution.",
-          "Preserve asset references when replacing revised Spine exports.",
-          "Guide repeatable Unity implementation through project-specific AI skills.",
-          "Keep placement, scale, identifiers, and validation steps deterministic and reviewable.",
+          "Check source files and naming before Unity setup.",
+          "Export item art from PSD files at the required resolution.",
+          "Replace updated Spine exports without breaking asset references.",
+          "Use project-specific AI skills to guide Unity implementation.",
+          "Apply consistent placement, scale, identifiers, and validation checks.",
         ],
-        placeholder: "Add a before-and-after workflow capture: source art and AI-assisted setup on one side, the implemented Unity item on the other.",
+        placeholder: "Add a before-and-after capture showing the source art, the setup process, and the implemented Unity item.",
       },
       {
         heading: "Case study — Web-based item catalog",
