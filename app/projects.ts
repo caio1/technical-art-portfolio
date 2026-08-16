@@ -114,6 +114,7 @@ export const projects: Project[] = [
         paragraphs: [
           "A Paradise Paws garden was reaching roughly 1,000 draw calls. The problem was not a single expensive effect: it was the interaction between plant materials, sprite-atlas layout, render order, and the conditions Unity needs to batch compatible renderers.",
           "Working with a graphics engineer, I applied an optimized plant shader, reorganized sprite atlases, and reordered renderers so more objects could share state and batch correctly. The resulting garden rendered at roughly 700 draw calls—a reduction of about 30%—and the approach was reused across both games.",
+          "The video below shows a separate optimization pass on Garden 03 in Midas Merge. I use Unity's Frame Debugger to inspect render events, see where batches are being split, and check the effect of material and render-order changes. It demonstrates the analysis process, but it is not the Paradise Paws garden used for the 1,000-to-700 measurement.",
           "I treated draw calls as one part of the mobile budget rather than an isolated score. Related passes addressed texture memory, build size, shader cost, and the amount of work retained for lower device tiers.",
         ],
         bullets: [
@@ -124,7 +125,14 @@ export const projects: Project[] = [
           "Added or extended quality tiers so objects and costly shader features degrade by device capability.",
           "Reviewed render order, material compatibility, LOD opportunities, and common VFX prefabs as part of ongoing garden passes.",
         ],
-        placeholder: "Add a released-content before-and-after capture with the Unity statistics panel visible.",
+        clips: [
+          {
+            src: "/case-studies/wildlife/video/garden-03-frame-debug.webm",
+            poster: "/case-studies/wildlife/video/garden-03-frame-debug.jpg",
+            caption: "Midas Merge Garden 03 — inspecting render events and batching with Unity's Frame Debugger",
+          },
+        ],
+        placeholder: "Add the Paradise Paws before-and-after capture later, when a clean version with the Unity statistics panel is available.",
       },
       {
         heading: "Case study — Garden and asset implementation",
