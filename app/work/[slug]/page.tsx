@@ -53,7 +53,7 @@ export default async function ProjectPage({
                 </ul>
               )}
               {section.images && (
-                <div className="caseImages">
+                <div className={`caseImages ${section.imageLayout || ""}`}>
                   {section.images.map((image) => (
                     <figure key={image.src}>
                       <img src={image.src} alt={image.alt} />

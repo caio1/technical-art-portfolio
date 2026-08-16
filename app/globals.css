@@ -206,6 +206,7 @@ footer { background: var(--acid); color: #171717; padding: 28px 0; }
 .caseImages { margin-top: 55px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .caseImages figure { margin: 0; }
 .caseImages figure:only-child { grid-column: 1 / -1; }
+.caseImages.lead figure:first-child { grid-column: 1 / -1; }
 .caseImages img { width: 100%; height: auto; display: block; background: var(--media); }
 .caseImages figcaption, .caseVideo figcaption { padding-top: 10px; color: var(--muted); font-size: 12px; }
 .caseClips { margin-top: 55px; display: grid; gap: 24px; }

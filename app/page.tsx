@@ -10,20 +10,20 @@ const projects = [
       "AI-assisted production workflows, internal tools, mobile rendering, and asset implementation for two live games.",
   },
   {
-    title: "Secret Puzzle Society",
-    type: "Technical Art · Mobile Game",
-    image: "/projects/secret-puzzle-society.jpg",
-    href: "/work/secret-puzzle-society",
-    description:
-      "Technical art and production work supporting a polished puzzle-game experience.",
-  },
-  {
     title: "Time Blast",
     type: "Technical Art · Mobile Game",
     image: "/projects/time-blast.png",
     href: "/work/time-blast",
     description:
       "Production-focused technical art work for a vibrant, content-rich mobile title.",
+  },
+  {
+    title: "Secret Puzzle Society",
+    type: "Technical Art · Mobile Game",
+    image: "/projects/secret-puzzle-society.jpg",
+    href: "/work/secret-puzzle-society",
+    description:
+      "Technical art and production work supporting a polished puzzle-game experience.",
   },
   {
     title: "PK XD — Performance Improvements",

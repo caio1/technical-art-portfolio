@@ -4,6 +4,7 @@ export type ProjectSection = {
   bullets?: string[];
   images?: { src: string; alt: string }[];
   clips?: { src: string; poster: string; caption: string }[];
+  imageLayout?: "lead";
   video?: string;
   caption?: string;
   placeholder?: string;
@@ -245,6 +246,7 @@ export const projects: Project[] = [
           { src: "/case-studies/time-blast/depth-1.png", alt: "Environment render" },
           { src: "/case-studies/time-blast/depth-2.png", alt: "Environment depth map" },
         ],
+        imageLayout: "lead",
       },
       {
         heading: "Character and environment shaders",
