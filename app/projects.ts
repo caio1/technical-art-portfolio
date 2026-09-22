@@ -7,7 +7,6 @@ export type ProjectSection = {
   imageLayout?: "lead";
   video?: string;
   caption?: string;
-  placeholder?: string;
 };
 
 export type Project = {
@@ -49,7 +48,6 @@ export const projects: Project[] = [
         paragraphs: [
           "I use Claude Code and Cursor to build Unity tools and automate repeated implementation tasks. I also created AI skills that contain project rules and checklists, helping the assistant follow the same process used by the team.",
           "For the item pipeline, I reviewed each step from the source artwork to a working merge item in Unity. I then automated repeated setup and validation work. This reduced the implementation time for a typical item from about 60 minutes to around 10 minutes. An artist still reviews the final result.",
-          "I use Krea for early visual exploration and testing ideas before final asset production.",
         ],
         bullets: [
           "Check source files and naming before Unity setup.",
@@ -133,7 +131,6 @@ export const projects: Project[] = [
             caption: "Midas Merge Garden 03 — inspecting render events and batching with Unity's Frame Debugger",
           },
         ],
-        placeholder: "Add the Paradise Paws before-and-after capture later, when a clean version with the Unity statistics panel is available.",
       },
       {
         heading: "Case study — Garden and asset implementation",

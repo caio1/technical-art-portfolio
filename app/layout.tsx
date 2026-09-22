@@ -1,24 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  "https://caio-lopes-technical-art.caio-w34.chatgpt.site";
+const metadataBase = new URL(siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`);
 
 export const metadata: Metadata = {
+  metadataBase,
   title: "Caio Lopes — Senior Technical Artist",
   description:
     "Portfolio of Caio Lopes, a Senior Technical Artist working across Unity tools, AI-assisted workflows, optimization, shaders, and game production.",
+  openGraph: {
+    title: "Caio Lopes — Senior Technical Artist",
+    description:
+      "Tools, pipelines, shaders, optimization, and technical art for game production.",
+    type: "website",
+    images: ["og.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Caio Lopes — Senior Technical Artist",
+    description:
+      "Tools, pipelines, shaders, optimization, and technical art for game production.",
+    images: ["og.png"],
+  },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: `${basePath}/favicon.svg`,
+    shortcut: `${basePath}/favicon.svg`,
   },
 };
 
@@ -36,11 +46,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

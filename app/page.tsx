@@ -1,5 +1,8 @@
 import { ThemeToggle } from "./ThemeToggle";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const sitePath = (path: string) => `${basePath}${path}`;
+
 const projects = [
   {
     title: "Midas Merge & Paradise Paws",
@@ -77,6 +80,9 @@ export default function Home() {
         <div className="navlinks">
           <a href="#work">Work</a>
           <a href="#about">About</a>
+          <a href={sitePath("/caio-lopes-resume.pdf")} target="_blank" rel="noreferrer">
+            Résumé ↗
+          </a>
           <a href="https://www.linkedin.com/in/demario/" target="_blank" rel="noreferrer">
             LinkedIn ↗
           </a>
@@ -117,8 +123,8 @@ export default function Home() {
             </p>
             <p>
               I have also created reusable AI skills to support asset
-              implementation in Unity, and used Krea while exploring asset
-              creation workflows.
+              implementation in Unity and make project-specific workflows more
+              consistent.
             </p>
           </div>
         </div>
@@ -137,11 +143,11 @@ export default function Home() {
           {projects.map((project, index) => (
             <a
               className={`projectCard ${index === 0 || index === 3 ? "wide" : ""}`}
-              href={project.href}
+              href={sitePath(project.href)}
               key={project.title}
             >
               <div className="imageWrap">
-                <img src={project.image} alt="" />
+                <img src={sitePath(project.image)} alt="" />
                 <span className="view">Read case study →</span>
               </div>
               <div className="projectMeta">
@@ -175,6 +181,9 @@ export default function Home() {
               content implementation.
             </p>
             <div className="contactLinks">
+              <a href={sitePath("/caio-lopes-resume.pdf")} target="_blank" rel="noreferrer">
+                Résumé ↗
+              </a>
               <a href="https://www.behance.net/caiolopes20" target="_blank" rel="noreferrer">
                 Behance ↗
               </a>
