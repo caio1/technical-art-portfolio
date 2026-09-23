@@ -91,12 +91,8 @@ export default function Home() {
       </nav>
 
       <header id="top" className="hero shell">
-        <p className="eyebrow">Senior Technical Artist · São Paulo, Brazil</p>
-        <h1>
-          Technical art for
-          <br />
-          <span>game production.</span>
-        </h1>
+        <p className="eyebrow">São Paulo, Brazil</p>
+        <h1>Senior Technical Artist</h1>
         <div className="heroBottom">
           <p>
             I work between art and engineering, mainly on Unity tools,
