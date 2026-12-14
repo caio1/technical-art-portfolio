@@ -39,9 +39,19 @@ export default async function ProjectPage({
         </div>
       </header>
 
-      <div className="caseCover shell">
-        <img src={sitePath(project.cover)} alt="" />
-      </div>
+      {project.gameplay ? (
+        <figure className="caseGameplay shell">
+          <video controls playsInline preload="none" poster={sitePath(project.gameplay.poster)} aria-label={`${project.title} gameplay`}>
+            <source src={sitePath(project.gameplay.src)} type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+          <figcaption>{project.gameplay.caption}</figcaption>
+        </figure>
+      ) : (
+        <div className="caseCover shell">
+          <img src={sitePath(project.cover)} alt="" />
+        </div>
+      )}
 
       <article className="caseBody shell">
         {project.sections.map((section, index) => (
@@ -69,9 +79,9 @@ export default async function ProjectPage({
                 <div className="caseClips">
                   {section.clips.map((clip) => (
                     <figure key={clip.src}>
-                      <video controls muted playsInline preload="metadata" poster={sitePath(clip.poster)}>
-                        <source src={sitePath(clip.src)} type="video/webm" />
-                        Your browser does not support embedded WebM video.
+                      <video controls muted playsInline preload="none" poster={sitePath(clip.poster)} aria-label={clip.caption}>
+                        <source src={sitePath(clip.src)} type={clip.src.endsWith(".mp4") ? "video/mp4" : "video/webm"} />
+                        Your browser does not support embedded video.
                       </video>
                       <figcaption>{clip.caption}</figcaption>
                     </figure>

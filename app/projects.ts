@@ -15,6 +15,7 @@ export type Project = {
   type: string;
   cover: string;
   intro: string;
+  gameplay?: { src: string; poster: string; caption: string };
   duration?: string;
   sections: ProjectSection[];
 };
@@ -150,6 +151,11 @@ export const projects: Project[] = [
     title: "Secret Puzzle Society",
     type: "Technical Art · Unity · Mobile",
     cover: "/projects/secret-puzzle-society.jpg",
+    gameplay: {
+      src: "/case-studies/secret/video/gameplay.mp4",
+      poster: "/case-studies/secret/video/gameplay.poster.jpg",
+      caption: "Society Archives gameplay: finding objects, building a UV light, revealing a hidden code, and completing the room. Recorded in the editor using the game’s task cameras and timelines; UI and match-3 levels are not shown.",
+    },
     duration: "About 10 months",
     intro:
       "Secret Puzzle Society is a match-3 game with a mystery-driven narrative. Players progress through episodes by completing interactive tasks in themed rooms. I joined as a Unity Technical Artist, working on the production pipeline for those episodic environments.",
@@ -207,6 +213,11 @@ export const projects: Project[] = [
     title: "Time Blast",
     type: "Technical Art · Pipeline · Shaders",
     cover: "/projects/time-blast.png",
+    gameplay: {
+      src: "/case-studies/time-blast/video/gameplay.mp4",
+      poster: "/case-studies/time-blast/video/gameplay.poster.jpg",
+      caption: "A short story-mode session: spending stars on tasks, watching the characters react, and completing the episode. Recorded in the editor through the game’s UI; repeated tasks are cut. Match-3 levels are not shown.",
+    },
     duration: "About 1 year",
     intro:
       "Time Blast is a match-3 game with an episodic storytelling side loop made in Unity. I worked on defining and supporting its 3D episode pipeline.",
@@ -246,10 +257,29 @@ export const projects: Project[] = [
         imageLayout: "lead",
       },
       {
-        heading: "Character and environment shaders",
+        heading: "Character shader",
         paragraphs: [
-          "Mobile constraints limited the scene to one dynamic light. I added a Fresnel-based rim-light effect to suggest secondary illumination and stored scene-specific lighting data in each character material.",
-          "The outfit shader also used masking textures to hide partially covered body areas and prevent clipping. Environment work included water, reveal, and other episode-specific effects.",
+          "I wrote the custom character shader in HLSL for Unity URP. It combines base colour, baked ambient occlusion, a skin-thickness tint, specular highlights, metallic reflections, rim lighting, and emissive details to keep the characters readable against each episode’s painted environment.",
+          "With one dynamic light available on mobile, a Fresnel-based rim suggests secondary illumination. Scene-specific lighting values in each material help the real-time characters sit within the pre-rendered scene. Masking textures hide body areas beneath outfits to prevent clipping.",
+          "These captures switch the features on one at a time on temporary material copies in play mode. Bob’s breakdown ends with the emissive print on his sweater; Emma’s shows the same lighting treatment on her skin and metallic helmet. Shader by me; character art and animation by the Time Blast team.",
+        ],
+        clips: [
+          {
+            src: "/case-studies/time-blast/video/character-shader-bob.mp4",
+            poster: "/case-studies/time-blast/video/character-shader-bob.poster.jpg",
+            caption: "Future Bob — base colour, ambient occlusion, skin tint, specular, metallic reflections, rim light, and emission.",
+          },
+          {
+            src: "/case-studies/time-blast/video/character-shader-emma.mp4",
+            poster: "/case-studies/time-blast/video/character-shader-emma.poster.jpg",
+            caption: "Future Emma — the character shader building up through the final rim-light pass.",
+          },
+        ],
+      },
+      {
+        heading: "Environment shaders",
+        paragraphs: [
+          "Environment work included water, reveal, and other episode-specific effects, developed to fit the game’s mobile rendering budget.",
         ],
         video: "https://www-ccv.adobe.io/v1/player/ccv/7eTnf3PpArX/embed?api_key=behance1&bgcolor=%23191919",
       },
